@@ -21,7 +21,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 44px 20px;
+      padding: 40px 20px;
       overflow-x: hidden;
     }
 
@@ -40,19 +40,19 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 740px;
+      max-width: 760px;
       text-align: center;
     }
 
     .brand-title {
-      font-size: 68px;
+      font-size: 64px;
       font-weight: 900;
       letter-spacing: 8px;
       background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       user-select: none;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .brand-sub {
@@ -60,7 +60,7 @@
       letter-spacing: 4px;
       text-transform: uppercase;
       color: #64748b;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .search-box {
@@ -123,7 +123,7 @@
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .tab {
@@ -144,13 +144,13 @@
       font-weight: 600;
     }
 
-    /* Live Cricket Sports Scoreboard */
+    /* Nexus Comprehensive Cricket Center */
     #sports-widget {
       display: none;
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 840px;
+      max-width: 860px;
       margin-top: 26px;
       background: linear-gradient(145deg, #0f172a, #1e293b);
       border: 1px solid rgba(34, 197, 94, 0.45);
@@ -161,11 +161,13 @@
 
     .sports-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       margin-bottom: 14px;
       border-bottom: 1px solid #334155;
-      padding-bottom: 10px;
+      padding-bottom: 12px;
     }
 
     .live-pill {
@@ -176,7 +178,7 @@
       color: #4ade80;
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       letter-spacing: 1px;
     }
@@ -187,6 +189,30 @@
       border-radius: 50%;
       background: #4ade80;
       animation: pulse 1.2s infinite;
+    }
+
+    .cricket-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .c-tab {
+      background: #090d16;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .c-tab:hover, .c-tab.active {
+      border-color: #4ade80;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.12);
     }
 
     .match-list {
@@ -209,6 +235,14 @@
       background: #0d1424;
     }
 
+    .match-date {
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
     .match-title {
       font-size: 14px;
       font-weight: 600;
@@ -218,12 +252,12 @@
     }
 
     .match-score {
-      font-size: 13px;
+      font-size: 12px;
       color: #4ade80;
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    /* In-App Scorecard Drawer */
+    /* Full Scorecard & Equation Panel */
     #scorecard-panel {
       display: none;
       margin-top: 16px;
@@ -242,7 +276,8 @@
     .sc-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 12px;
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid #1e293b;
@@ -254,33 +289,34 @@
       color: #38bdf8;
     }
 
+    .sc-meta {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
     .sc-close {
       background: #1e293b;
       border: none;
       color: #cbd5e1;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 8px;
       font-size: 12px;
       cursor: pointer;
     }
 
-    .sc-close:hover {
-      background: #334155;
-      color: #fff;
-    }
-
     .sc-teams {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .sc-team-box {
       background: #111827;
       border: 1px solid #1e293b;
       border-radius: 10px;
-      padding: 12px;
+      padding: 12px 14px;
     }
 
     .sc-team-name {
@@ -295,8 +331,40 @@
       color: #f8fafc;
     }
 
+    .sc-equation {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .sc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .sc-table th {
+      text-align: left;
+      color: #64748b;
+      border-bottom: 1px solid #1e293b;
+      padding: 6px 8px;
+      font-weight: 600;
+    }
+
+    .sc-table td {
+      padding: 8px;
+      border-bottom: 1px solid #111827;
+      color: #e2e8f0;
+    }
+
     .sc-details {
-      font-size: 14px;
+      font-size: 13px;
       color: #cbd5e1;
       line-height: 1.6;
       background: #111827;
@@ -311,7 +379,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 840px;
+      max-width: 860px;
       margin-top: 22px;
       background: linear-gradient(145deg, rgba(17, 24, 39, 0.95), rgba(30, 41, 59, 0.65));
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -358,7 +426,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 840px;
+      max-width: 860px;
       margin-top: 20px;
     }
 
@@ -460,7 +528,7 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input id="queryInput" type="text" placeholder="Ask or search anything with Nexus..." autofocus required />
+      <input id="queryInput" type="text" placeholder="Search live scores, 1983 World Cup, player stats, fixtures..." autofocus required />
       <button type="button" id="clearBtn" class="clear-btn" title="Clear">&times;</button>
       <button type="submit" class="btn-search">Search</button>
     </form>
@@ -473,22 +541,33 @@
     </div>
   </div>
 
-  <!-- Live Cricket Scoreboard Widget -->
+  <!-- Nexus Comprehensive Cricket Center -->
   <div id="sports-widget">
     <div class="sports-header">
-      <span class="live-pill"><span class="live-dot"></span> NEXUS LIVE CRICKET</span>
-      <span style="font-size: 12px; color: #94a3b8;">Click any match for live scorecard</span>
+      <span class="live-pill"><span class="live-dot"></span> NEXUS CRICKET CENTER</span>
+      <div class="cricket-subtabs">
+        <button type="button" class="c-tab active" data-cmode="live">Live Matches</button>
+        <button type="button" class="c-tab" data-cmode="upcoming">Upcoming Fixtures</button>
+        <button type="button" class="c-tab" data-cmode="historic">Historic / Old Matches</button>
+        <button type="button" class="c-tab" data-cmode="players">Player Stats</button>
+      </div>
     </div>
-    <div id="match-list" class="match-list">Loading live cricket scores...</div>
 
-    <!-- In-App Scorecard Drawer -->
+    <div id="match-list" class="match-list">Loading cricket center...</div>
+
+    <!-- Full Scorecard & Equation Drawer -->
     <div id="scorecard-panel">
       <div class="sc-header">
-        <div id="sc-title" class="sc-title">Match Scorecard</div>
+        <div>
+          <div id="sc-title" class="sc-title">Match Scorecard</div>
+          <div id="sc-meta" class="sc-meta"></div>
+        </div>
         <button type="button" id="sc-close" class="sc-close">Close &times;</button>
       </div>
       <div id="sc-teams" class="sc-teams"></div>
-      <div id="sc-details" class="sc-details">Loading scorecard summary...</div>
+      <div id="sc-equation" class="sc-equation" style="display:none;"></div>
+      <div id="sc-table-wrap"></div>
+      <div id="sc-details" class="sc-details"></div>
     </div>
   </div>
 
@@ -511,18 +590,36 @@
     const input = document.getElementById('queryInput');
     const clearBtn = document.getElementById('clearBtn');
     const tabs = document.querySelectorAll('.tab');
+    const cTabs = document.querySelectorAll('.c-tab');
     const aiBox = document.getElementById('ai-overview-box');
     const aiContent = document.getElementById('ai-overview-content');
     const sportsWidget = document.getElementById('sports-widget');
     const matchList = document.getElementById('match-list');
     const scorecardPanel = document.getElementById('scorecard-panel');
     const scTitle = document.getElementById('sc-title');
+    const scMeta = document.getElementById('sc-meta');
     const scTeams = document.getElementById('sc-teams');
+    const scEquation = document.getElementById('sc-equation');
+    const scTableWrap = document.getElementById('sc-table-wrap');
     const scDetails = document.getElementById('sc-details');
     const scClose = document.getElementById('sc-close');
 
     let activeFilter = '';
     let currentMatches = [];
+
+    // Decode HTML entities like &amp; cleanly
+    function decodeHTML(str) {
+      const txt = document.createElement('textarea');
+      txt.innerHTML = str || '';
+      return txt.value;
+    }
+
+    // Parse runs from strings like "307/5 & 356/10" -> 663
+    function sumInningsRuns(scoreStr) {
+      const matches = scoreStr.match(/(\d+)\/\d+/g);
+      if (!matches) return null;
+      return matches.reduce((total, part) => total + parseInt(part.split('/')[0], 10), 0);
+    }
 
     scClose.addEventListener('click', () => {
       scorecardPanel.style.display = 'none';
@@ -537,21 +634,21 @@
         c.classList.toggle('selected', idx === index);
       });
 
+      const cleanTitle = decodeHTML(match.title);
       scorecardPanel.style.display = 'block';
-      scTitle.textContent = match.title;
+      scTitle.textContent = cleanTitle;
+      scMeta.textContent = match.date ? `Date / Schedule: ${match.date}` : `Updated: ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;
 
-      // Split "Team A 307/5 v Team B 115/1" into two team cards
-      const parts = match.title.split(/\s+v\s+|\s+vs\s+/i);
+      // Split Team A vs Team B and calculate target / runs needed
+      const parts = cleanTitle.split(/\s+v\s+|\s+vs\s+/i);
+      scEquation.style.display = 'none';
       if (parts.length === 2) {
         const parseTeam = (str) => {
           const scoreMatch = str.match(/(\d+\/\d+.*|\d+\s*&\s*\d+\/\d+.*)/);
           if (scoreMatch) {
-            return {
-              name: str.replace(scoreMatch[0], '').trim(),
-              score: scoreMatch[0].trim()
-            };
+            return { name: str.replace(scoreMatch[0], '').trim(), score: scoreMatch[0].trim() };
           }
-          return { name: str.trim(), score: 'Yet to bat / Scheduled' };
+          return { name: str.trim(), score: match.fallbackScore || 'Scheduled / Yet to bat' };
         };
         const t1 = parseTeam(parts[0]);
         const t2 = parseTeam(parts[1]);
@@ -566,96 +663,218 @@
             <div class="sc-team-runs">${t2.score}</div>
           </div>
         `;
+
+        // Calculate runs needed if both teams have numeric scores
+        const r1 = sumInningsRuns(t1.score);
+        const r2 = sumInningsRuns(t2.score);
+        if (r1 !== null && r2 !== null) {
+          const battingSecond = t2.score.includes('*') ? t2 : (t1.score.includes('*') ? t1 : t2);
+          const bowlingTeam = battingSecond === t2 ? t1 : t2;
+          const battingRuns = battingSecond === t2 ? r2 : r1;
+          const targetRuns = (battingSecond === t2 ? r1 : r2) + 1;
+          const diff = targetRuns - battingRuns;
+
+          scEquation.style.display = 'block';
+          if (diff > 0) {
+            scEquation.textContent = `Match Equation: ${battingSecond.name} need ${diff} more run${diff === 1 ? '' : 's'} to win (Target: ${targetRuns})`;
+          } else {
+            scEquation.textContent = `Match Status: ${battingSecond.name} lead by ${Math.abs(diff - 1)} runs`;
+          }
+        }
       } else {
         scTeams.innerHTML = '';
       }
 
-      scDetails.textContent = 'Fetching live scorecard breakdown...';
-
-      // Also update web results below specifically for this match's scorecard
+      // Trigger targeted Google search for full batting & bowling scorecard
       if (window.google && google.search && google.search.cse) {
         const element = google.search.cse.element.getElement('nexusSearch');
         if (element) {
-          element.execute(`${match.title} full scorecard`);
+          element.execute(`${cleanTitle} full scorecard batting bowling`);
         }
       }
 
-      try {
-        const prompt = `Give a clean, structured cricket scorecard summary (innings totals, current match situation, key batters/bowlers if available, no intro fluff) for this match: "${match.title}". Additional context: "${match.description || ''}"`;
-        const res = await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`);
-        const text = await res.text();
-        scDetails.textContent = text.trim();
-      } catch {
-        scDetails.textContent = match.description || 'Live match in progress. Check detailed ball-by-ball links below.';
+      // Extract live snippet details immediately (zero hanging spinner!)
+      scTableWrap.innerHTML = '';
+      scDetails.textContent = 'Reading live match stats & snippets...';
+
+      setTimeout(async () => {
+        const snippets = Array.from(document.querySelectorAll('#results-container .gs-snippet'))
+          .map(s => s.textContent.trim())
+          .filter(Boolean);
+
+        if (snippets.length > 0) {
+          scTableWrap.innerHTML = `
+            <table class="sc-table">
+              <thead>
+                <tr>
+                  <th>Source Highlight</th>
+                  <th>Innings / Player / Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${snippets.slice(0, 3).map((snip, i) => `
+                  <tr>
+                    <td style="color:#38bdf8;font-weight:600;white-space:nowrap;">Feed #${i + 1}</td>
+                    <td>${snip}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+        }
+
+        // Also query Wikipedia for historic matches or player stats
+        try {
+          const wikiQuery = cleanTitle.replace(/\d+\/\d+|\*/g, '').replace(/\s+v\s+/i, ' vs ').trim();
+          const wikiRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiQuery)}`);
+          const wikiData = await wikiRes.json();
+          if (wikiData.extract) {
+            scDetails.textContent = wikiData.extract;
+          } else if (match.description) {
+            scDetails.textContent = decodeHTML(match.description);
+          } else {
+            scDetails.textContent = snippets[0] || 'Full ball-by-ball scorecard links are loaded directly below.';
+          }
+        } catch {
+          scDetails.textContent = snippets[0] || 'Full ball-by-ball scorecard links are loaded directly below.';
+        }
+      }, 1200);
+    }
+
+    async function loadCricketMode(mode, customQuery = '') {
+      sportsWidget.style.display = 'block';
+      scorecardPanel.style.display = 'none';
+      cTabs.forEach(t => t.classList.toggle('active', t.dataset.cmode === mode));
+
+      if (mode === 'live') {
+        matchList.innerHTML = '<div style="color:#94a3b8;font-size:13px;">Fetching live cricket scores...</div>';
+        try {
+          const rssUrl = encodeURIComponent('https://static.cricinfo.com/rss/livescores.xml');
+          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+          const data = await res.json();
+          if (data.status === 'ok' && data.items && data.items.length > 0) {
+            currentMatches = data.items.slice(0, 6).map(item => ({
+              title: decodeHTML(item.title),
+              date: item.pubDate ? item.pubDate.split(' ')[0] : 'Live Now',
+              description: item.description
+            }));
+            renderMatchCards('LIVE • Click for scorecard & target →');
+            return;
+          }
+        } catch {}
+      }
+
+      if (mode === 'upcoming') {
+        currentMatches = [
+          { title: 'ICC Cricket Schedule & Upcoming Fixtures', date: 'Upcoming Series', fallbackScore: 'View Dates & Venues' },
+          { title: 'India Upcoming Cricket Matches Schedule 2026-2027', date: 'Team India Fixtures', fallbackScore: 'Tests, ODIs & T20Is' },
+          { title: 'IPL Upcoming Fixtures & Match Dates', date: 'T20 League', fallbackScore: 'Full Timetable' },
+          { title: 'ICC World Test Championship Schedule', date: 'WTC Standings & Dates', fallbackScore: 'Upcoming Tests' }
+        ];
+        renderMatchCards('FIXTURES • View dates & squads →');
+        runCSESearch(customQuery || 'upcoming international cricket matches schedule dates');
+        return;
+      }
+
+      if (mode === 'historic') {
+        currentMatches = [
+          { title: '1877 First Ever Test Match: Australia v England (Melbourne)', date: '15–19 March 1877', fallbackScore: 'AUS won by 45 runs' },
+          { title: '1983 Cricket World Cup Final: India v West Indies (Lord\'s)', date: '25 June 1983', fallbackScore: 'IND 183 v WI 140' },
+          { title: '2007 ICC World T20 Final: India v Pakistan (Johannesburg)', date: '24 September 2007', fallbackScore: 'IND 157/5 v PAK 152' },
+          { title: '2011 Cricket World Cup Final: India v Sri Lanka (Mumbai)', date: '2 April 2011', fallbackScore: 'IND 277/4 v SL 274/6' },
+          { title: '2019 Cricket World Cup Final: England v New Zealand (Lord\'s)', date: '14 July 2019', fallbackScore: 'Super Over Tie (ENG won)' },
+          { title: '1999 World Cup Semi-Final: Australia v South Africa (Edgbaston)', date: '17 June 1999', fallbackScore: 'Match Tied (AUS 213 v SA 213)' }
+        ];
+        renderMatchCards('ARCHIVE • Open historic scorecard →');
+        if (customQuery) runCSESearch(`${customQuery} scorecard`);
+        return;
+      }
+
+      if (mode === 'players') {
+        currentMatches = [
+          { title: 'Sachin Tendulkar Career Batting & Bowling Stats', date: '1989–2013 • 34,357 Intl Runs', fallbackScore: '100 Intl Centuries' },
+          { title: 'Virat Kohli Career Stats, Centuries & Records', date: '2008–Present • All Formats', fallbackScore: 'ODI & T20I Legend' },
+          { title: 'Don Bradman Test Cricket Batting Average & Stats', date: '1928–1948 • 6,996 Test Runs', fallbackScore: '99.94 Test Avg' },
+          { title: 'Muttiah Muralitharan & Shane Warne Bowling Records', date: 'All-Time Wicket Leaders', fallbackScore: '800 & 708 Test Wickets' }
+        ];
+        renderMatchCards('STATS • View career numbers →');
+        if (customQuery) runCSESearch(`${customQuery} cricket career stats`);
       }
     }
 
-    async function checkCricketWidget(query) {
-      const isCricket = /cricket|score|ipl|t20|odi|test match|ind vs|aus vs|eng vs|nz vs|scorecard/i.test(query);
+    function renderMatchCards(badgeText) {
+      matchList.innerHTML = currentMatches.map((item, idx) => `
+        <div class="match-card" onclick="openScorecard(${idx})">
+          <div class="match-date">${item.date || 'Match Center'}</div>
+          <div class="match-title">${item.title}</div>
+          <div class="match-score">${badgeText}</div>
+        </div>
+      `).join('');
+    }
+
+    cTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        loadCricketMode(btn.dataset.cmode, input.value.trim());
+      });
+    });
+
+    function checkCricketWidget(query) {
+      const isCricket = /cricket|score|ipl|t20|odi|test|world cup|ind vs|aus vs|eng vs|nz vs|pak vs|sa vs|scorecard|fixture|schedule|kohli|sachin|rohit|dhoni|bumrah|bradman/i.test(query);
       if (!isCricket) {
         sportsWidget.style.display = 'none';
         scorecardPanel.style.display = 'none';
         return;
       }
 
-      sportsWidget.style.display = 'block';
-      scorecardPanel.style.display = 'none';
-      matchList.innerHTML = '<div style="color:#94a3b8;font-size:13px;">Fetching live match scores...</div>';
-
-      try {
-        const rssUrl = encodeURIComponent('https://static.cricinfo.com/rss/livescores.xml');
-        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
-        const data = await res.json();
-
-        if (data.status === 'ok' && data.items && data.items.length > 0) {
-          currentMatches = data.items.slice(0, 6);
-          matchList.innerHTML = currentMatches.map((item, idx) => `
-            <div class="match-card" onclick="openScorecard(${idx})">
-              <div class="match-title">${item.title}</div>
-              <div class="match-score">LIVE &bull; View scorecard in Nexus &rarr;</div>
-            </div>
-          `).join('');
-          return;
-        }
-      } catch (e) {}
-
-      setTimeout(() => {
-        const resultLinks = Array.from(document.querySelectorAll('#results-container a.gs-title')).slice(0, 4);
-        if (resultLinks.length > 0) {
-          currentMatches = resultLinks.map(a => ({ title: a.textContent.trim(), link: a.href, description: '' }));
-          matchList.innerHTML = currentMatches.map((item, idx) => `
-            <div class="match-card" onclick="openScorecard(${idx})">
-              <div class="match-title">${item.title}</div>
-              <div class="match-score">LIVE &bull; View scorecard in Nexus &rarr;</div>
-            </div>
-          `).join('');
-        } else {
-          matchList.innerHTML = '<div style="color:#94a3b8;font-size:13px;">See live match links below.</div>';
-        }
-      }, 1500);
+      if (/18\d\d|19\d\d|200\d|201\d|202[0-5]|old|historic|history|final/i.test(query)) {
+        loadCricketMode('historic', query);
+      } else if (/upcoming|schedule|fixture|next match/i.test(query)) {
+        loadCricketMode('upcoming', query);
+      } else if (/stats|record|average|centuries|wickets|kohli|sachin|rohit|dhoni|bumrah|bradman/i.test(query)) {
+        loadCricketMode('players', query);
+      } else {
+        loadCricketMode('live', query);
+      }
     }
 
     async function fetchAIOverview(query) {
       aiBox.style.display = 'block';
       aiContent.textContent = 'Synthesizing Nexus AI Overview...';
 
+      // Use Wikipedia REST API first (fast, reliable, CORS-safe) + Pollinations fallback
       try {
-        const prompt = `Provide a clear, concise, helpful search overview (3-4 short bullet points or 1 crisp paragraph, no intro fluff) answering: "${query}"`;
-        const response = await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`);
-        if (!response.ok) throw new Error('AI unavailable');
-        const text = await response.text();
-        aiContent.textContent = text.trim();
-      } catch (err) {
-        try {
-          const wikiRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`);
+        const cleanTopic = query.replace(/live|score|scorecard|full|today/gi, '').trim() || query;
+        const wikiRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanTopic)}`);
+        if (wikiRes.ok) {
           const wikiData = await wikiRes.json();
-          if (wikiData.extract) {
+          if (wikiData.extract && wikiData.extract.length > 40) {
             aiContent.textContent = wikiData.extract;
-          } else {
-            aiBox.style.display = 'none';
+            return;
           }
-        } catch {
-          aiBox.style.display = 'none';
+        }
+      } catch {}
+
+      try {
+        const prompt = `Give a crisp 3-bullet summary answering: "${query}"`;
+        const response = await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`);
+        if (response.ok) {
+          const text = await response.text();
+          if (text.trim()) {
+            aiContent.textContent = text.trim();
+            return;
+          }
+        }
+      } catch {}
+
+      aiContent.textContent = `Showing live match scorecards, schedules, and web results for "${query}". Click any match card above to calculate runs needed and inspect full innings figures.`;
+    }
+
+    function runCSESearch(q) {
+      const finalQuery = activeFilter ? `${q} ${activeFilter}` : q;
+      if (window.google && google.search && google.search.cse) {
+        const element = google.search.cse.element.getElement('nexusSearch');
+        if (element) {
+          element.execute(finalQuery);
         }
       }
     }
@@ -666,14 +885,7 @@
 
       checkCricketWidget(rawQuery);
       fetchAIOverview(rawQuery);
-
-      const finalQuery = activeFilter ? `${rawQuery} ${activeFilter}` : rawQuery;
-      if (window.google && google.search && google.search.cse) {
-        const element = google.search.cse.element.getElement('nexusSearch');
-        if (element) {
-          element.execute(finalQuery);
-        }
-      }
+      runCSESearch(rawQuery);
     }
 
     tabs.forEach(tab => {
@@ -709,10 +921,11 @@
       const hashParams = new URLSearchParams(window.location.hash.replace('#', ''));
       const initialQuery = hashParams.get('gsc.q');
       if (initialQuery) {
-        input.value = initialQuery;
+        const cleanInit = decodeHTML(initialQuery);
+        input.value = cleanInit;
         clearBtn.style.display = 'block';
-        checkCricketWidget(initialQuery);
-        fetchAIOverview(initialQuery);
+        checkCricketWidget(cleanInit);
+        fetchAIOverview(cleanInit);
       }
     });
   </script>
