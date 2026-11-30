@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexus</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><rect width='128' height='128' rx='28' fill='%23090d16'/><path d='M36 92V36h14l28 38V36h14v56H78L50 54v38H36z' fill='%2338bdf8'/></svg>">
+  <!-- Connected to your Nexus Search Engine ID -->
+  <script async src="https://cse.google.com/cse.js?cx=034bd3e3993514423"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -19,35 +21,35 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
-      overflow: hidden;
+      padding: 48px 20px;
       position: relative;
+      overflow-x: hidden;
     }
 
     /* Ambient Glow */
     .glow {
-      position: absolute;
-      width: 520px;
-      height: 520px;
+      position: fixed;
+      top: -120px;
+      width: 560px;
+      height: 560px;
       background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(129, 140, 248, 0.06) 45%, transparent 70%);
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
     }
 
-    .container {
+    .header-area {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 640px;
-      padding: 24px;
+      max-width: 720px;
       text-align: center;
+      transition: all 0.3s ease;
     }
 
-    /* Nexus Branding */
     .brand-title {
-      font-size: 72px;
+      font-size: 68px;
       font-weight: 900;
       letter-spacing: 8px;
       background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
@@ -62,17 +64,17 @@
       letter-spacing: 4px;
       text-transform: uppercase;
       color: #64748b;
-      margin-bottom: 36px;
+      margin-bottom: 30px;
     }
 
-    /* Search Box */
+    /* Search Input Bar */
     .search-box {
       display: flex;
       align-items: center;
       background: #111827;
       border: 1px solid #1e293b;
       border-radius: 18px;
-      padding: 6px 16px;
+      padding: 6px 14px;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
       transition: all 0.25s ease;
     }
@@ -109,9 +111,9 @@
       background: none;
       border: none;
       color: #64748b;
-      font-size: 18px;
+      font-size: 20px;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 4px 10px;
       display: none;
     }
 
@@ -119,12 +121,28 @@
       color: #f8fafc;
     }
 
-    /* Category Pills */
+    .btn-search {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border: none;
+      color: #ffffff;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-search:hover {
+      opacity: 0.9;
+    }
+
+    /* Category Tabs */
     .tabs {
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
     .tab {
@@ -150,48 +168,103 @@
       font-weight: 600;
     }
 
-    /* Action Buttons */
-    .actions {
-      margin-top: 26px;
-      display: flex;
-      justify-content: center;
-      gap: 14px;
+    /* Results Container */
+    #results-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 840px;
+      margin-top: 28px;
     }
 
-    .btn {
-      background: #111827;
-      border: 1px solid #1e293b;
-      color: #e2e8f0;
-      padding: 11px 24px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
+    /* Custom Dark Theme for Embedded Results */
+    .gsc-control-cse {
+      background-color: transparent !important;
+      border: none !important;
+      padding: 0 !important;
     }
 
-    .btn:hover {
-      border-color: #38bdf8;
-      color: #38bdf8;
-      background: #1e293b;
+    .gsc-results-wrapper-nooverlay,
+    .gsc-results-wrapper-visible {
+      background: transparent !important;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #4f46e5);
-      border: none;
-      color: #ffffff;
+    .gsc-webResult.gsc-result,
+    .gsc-results .gsc-imageResult {
+      background-color: #111827 !important;
+      border: 1px solid #1e293b !important;
+      border-radius: 14px !important;
+      padding: 16px 20px !important;
+      margin-bottom: 14px !important;
+      transition: border-color 0.2s ease !important;
     }
 
-    .btn-primary:hover {
-      opacity: 0.92;
-      color: #ffffff;
+    .gsc-webResult.gsc-result:hover {
+      border-color: #38bdf8 !important;
+    }
+
+    .gs-title,
+    .gs-title * {
+      color: #38bdf8 !important;
+      text-decoration: none !important;
+      font-size: 18px !important;
+      font-weight: 600 !important;
+    }
+
+    .gs-title:hover,
+    .gs-title *:hover {
+      text-decoration: underline !important;
+    }
+
+    .gs-snippet {
+      color: #cbd5e1 !important;
+      font-size: 14px !important;
+      line-height: 1.5 !important;
+      margin-top: 6px !important;
+    }
+
+    .gsc-url-top,
+    .gs-visibleUrl,
+    .gs-visibleUrl * {
+      color: #64748b !important;
+      font-size: 13px !important;
+    }
+
+    /* Pagination Buttons */
+    .gsc-cursor-box {
+      text-align: center !important;
+      margin-top: 20px !important;
+    }
+
+    .gsc-cursor-page {
+      background-color: #111827 !important;
+      border: 1px solid #1e293b !important;
+      color: #94a3b8 !important;
+      padding: 6px 12px !important;
+      border-radius: 8px !important;
+      margin: 0 4px !important;
+      text-decoration: none !important;
+    }
+
+    .gsc-cursor-current-page {
+      background-color: #38bdf8 !important;
+      color: #090d16 !important;
+      font-weight: 700 !important;
+    }
+
+    /* Hide All Google Branding & Headers */
+    .gcsc-branding,
+    .gcsc-find-more-on-google,
+    .gsc-above-wrapper-area,
+    .gcsc-more-maybe-branding-root {
+      display: none !important;
     }
   </style>
 </head>
 <body>
   <div class="glow"></div>
 
-  <div class="container">
+  <div class="header-area">
     <div class="brand-title">NEXUS</div>
     <div class="brand-sub">Neural Web Search</div>
 
@@ -202,40 +275,57 @@
       </svg>
       <input id="queryInput" type="text" placeholder="Search with Nexus..." autofocus required />
       <button type="button" id="clearBtn" class="clear-btn" title="Clear">&times;</button>
+      <button type="submit" class="btn-search">Search</button>
     </form>
 
     <div class="tabs">
-      <button type="button" class="tab active" data-tbm="">All</button>
-      <button type="button" class="tab" data-tbm="isch">Images</button>
-      <button type="button" class="tab" data-tbm="nws">News</button>
-      <button type="button" class="tab" data-tbm="vid">Videos</button>
+      <button type="button" class="tab active" data-filter="">All</button>
+      <button type="button" class="tab" data-filter="images">Images</button>
+      <button type="button" class="tab" data-filter="news">News</button>
+      <button type="button" class="tab" data-filter="videos">Videos</button>
     </div>
+  </div>
 
-    <div class="actions">
-      <button type="submit" form="nexusForm" class="btn btn-primary">Nexus Search</button>
-      <button type="button" id="luckyBtn" class="btn">Instant Jump</button>
-    </div>
+  <!-- Search results appear directly inside this Nexus page -->
+  <div id="results-container">
+    <div class="gcse-searchresults-only" data-gname="nexusSearch"></div>
   </div>
 
   <script>
     const form = document.getElementById('nexusForm');
     const input = document.getElementById('queryInput');
     const clearBtn = document.getElementById('clearBtn');
-    const luckyBtn = document.getElementById('luckyBtn');
     const tabs = document.querySelectorAll('.tab');
 
-    let selectedTbm = '';
+    let activeFilter = '';
 
-    // Category selection
+    function runNexusSearch() {
+      const rawQuery = input.value.trim();
+      if (!rawQuery) return;
+
+      const finalQuery = activeFilter ? `${rawQuery} ${activeFilter}` : rawQuery;
+
+      if (window.google && google.search && google.search.cse) {
+        const element = google.search.cse.element.getElement('nexusSearch');
+        if (element) {
+          element.execute(finalQuery);
+        }
+      }
+    }
+
+    // Category tabs re-run search immediately
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         tabs.forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
-        selectedTbm = tab.dataset.tbm;
+        activeFilter = tab.dataset.filter;
+        if (input.value.trim()) {
+          runNexusSearch();
+        }
       });
     });
 
-    // Show/hide clear button
+    // Clear button visibility
     input.addEventListener('input', () => {
       clearBtn.style.display = input.value.length > 0 ? 'block' : 'none';
     });
@@ -246,24 +336,10 @@
       input.focus();
     });
 
-    // Submit real search
+    // Form submit
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const q = input.value.trim();
-      if (!q) return;
-
-      let url = `https://www.google.com/search?q=${encodeURIComponent(q)}`;
-      if (selectedTbm) {
-        url += `&tbm=${selectedTbm}`;
-      }
-      window.location.href = url;
-    });
-
-    // Instant Jump (I'm Feeling Lucky)
-    luckyBtn.addEventListener('click', () => {
-      const q = input.value.trim();
-      if (!q) return;
-      window.location.href = `https://www.google.com/search?q=${encodeURIComponent(q)}&btnI=I`;
+      runNexusSearch();
     });
   </script>
 </body>
