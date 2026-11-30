@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexus</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><rect width='128' height='128' rx='28' fill='%23090d16'/><path d='M36 92V36h14l28 38V36h14v56H78L50 54v38H36z' fill='%2338bdf8'/></svg>">
-  <!-- Connected to your Nexus Search Engine ID -->
   <script async src="https://cse.google.com/cse.js?cx=034bd3e3993514423"></script>
   <style>
     * {
@@ -22,12 +21,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 48px 20px;
-      position: relative;
+      padding: 44px 20px;
       overflow-x: hidden;
     }
 
-    /* Ambient Glow */
     .glow {
       position: fixed;
       top: -120px;
@@ -41,11 +38,10 @@
 
     .header-area {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       text-align: center;
-      transition: all 0.3s ease;
     }
 
     .brand-title {
@@ -64,10 +60,9 @@
       letter-spacing: 4px;
       text-transform: uppercase;
       color: #64748b;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
-    /* Search Input Bar */
     .search-box {
       display: flex;
       align-items: center;
@@ -103,10 +98,6 @@
       padding: 12px 4px;
     }
 
-    input[type="text"]::placeholder {
-      color: #475569;
-    }
-
     .clear-btn {
       background: none;
       border: none;
@@ -115,10 +106,6 @@
       cursor: pointer;
       padding: 4px 10px;
       display: none;
-    }
-
-    .clear-btn:hover {
-      color: #f8fafc;
     }
 
     .btn-search {
@@ -130,14 +117,8 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s ease;
     }
 
-    .btn-search:hover {
-      opacity: 0.9;
-    }
-
-    /* Category Tabs */
     .tabs {
       display: flex;
       justify-content: center;
@@ -156,11 +137,6 @@
       transition: all 0.2s ease;
     }
 
-    .tab:hover {
-      border-color: #38bdf8;
-      color: #f1f5f9;
-    }
-
     .tab.active {
       background: rgba(56, 189, 248, 0.15);
       border-color: #38bdf8;
@@ -168,25 +144,85 @@
       font-weight: 600;
     }
 
-    /* Results Container */
-    #results-container {
+    /* Nexus AI Overview Card */
+    #ai-overview-box {
+      display: none;
       position: relative;
       z-index: 1;
       width: 100%;
       max-width: 840px;
       margin-top: 28px;
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.95), rgba(30, 41, 59, 0.65));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
-    /* Custom Dark Theme for Embedded Results */
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 12px;
+    }
+
+    .ai-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    #ai-overview-content {
+      color: #e2e8f0;
+      font-size: 15px;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    /* Web Results Container */
+    #results-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 840px;
+      margin-top: 20px;
+    }
+
+    .gsc-modal-background-image,
+    .gsc-results-close-btn {
+      display: none !important;
+    }
+
+    .gsc-results-wrapper-overlay {
+      position: static !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
     .gsc-control-cse {
       background-color: transparent !important;
       border: none !important;
       padding: 0 !important;
-    }
-
-    .gsc-results-wrapper-nooverlay,
-    .gsc-results-wrapper-visible {
-      background: transparent !important;
     }
 
     .gsc-webResult.gsc-result,
@@ -196,7 +232,6 @@
       border-radius: 14px !important;
       padding: 16px 20px !important;
       margin-bottom: 14px !important;
-      transition: border-color 0.2s ease !important;
     }
 
     .gsc-webResult.gsc-result:hover {
@@ -211,16 +246,10 @@
       font-weight: 600 !important;
     }
 
-    .gs-title:hover,
-    .gs-title *:hover {
-      text-decoration: underline !important;
-    }
-
-    .gs-snippet {
+    .gs-snippet,
+    .gs-spelling {
       color: #cbd5e1 !important;
       font-size: 14px !important;
-      line-height: 1.5 !important;
-      margin-top: 6px !important;
     }
 
     .gsc-url-top,
@@ -230,7 +259,6 @@
       font-size: 13px !important;
     }
 
-    /* Pagination Buttons */
     .gsc-cursor-box {
       text-align: center !important;
       margin-top: 20px !important;
@@ -243,7 +271,6 @@
       padding: 6px 12px !important;
       border-radius: 8px !important;
       margin: 0 4px !important;
-      text-decoration: none !important;
     }
 
     .gsc-cursor-current-page {
@@ -252,7 +279,6 @@
       font-weight: 700 !important;
     }
 
-    /* Hide All Google Branding & Headers */
     .gcsc-branding,
     .gcsc-find-more-on-google,
     .gsc-above-wrapper-area,
@@ -273,7 +299,7 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input id="queryInput" type="text" placeholder="Search with Nexus..." autofocus required />
+      <input id="queryInput" type="text" placeholder="Ask or search anything with Nexus..." autofocus required />
       <button type="button" id="clearBtn" class="clear-btn" title="Clear">&times;</button>
       <button type="submit" class="btn-search">Search</button>
     </form>
@@ -286,7 +312,16 @@
     </div>
   </div>
 
-  <!-- Search results appear directly inside this Nexus page -->
+  <!-- Nexus AI Overview Section -->
+  <div id="ai-overview-box">
+    <div class="ai-badge">
+      <span class="ai-dot"></span>
+      <span>Nexus AI Overview</span>
+    </div>
+    <div id="ai-overview-content">Generating overview...</div>
+  </div>
+
+  <!-- Web Search Results -->
   <div id="results-container">
     <div class="gcse-searchresults-only" data-gname="nexusSearch"></div>
   </div>
@@ -296,15 +331,43 @@
     const input = document.getElementById('queryInput');
     const clearBtn = document.getElementById('clearBtn');
     const tabs = document.querySelectorAll('.tab');
+    const aiBox = document.getElementById('ai-overview-box');
+    const aiContent = document.getElementById('ai-overview-content');
 
     let activeFilter = '';
+
+    async function fetchAIOverview(query) {
+      aiBox.style.display = 'block';
+      aiContent.textContent = 'Synthesizing Nexus AI Overview...';
+
+      try {
+        const prompt = `Provide a clear, concise, helpful search overview (3-4 short bullet points or 1 crisp paragraph, no intro fluff) answering: "${query}"`;
+        const response = await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`);
+        if (!response.ok) throw new Error('AI unavailable');
+        const text = await response.text();
+        aiContent.textContent = text.trim();
+      } catch (err) {
+        try {
+          const wikiRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`);
+          const wikiData = await wikiRes.json();
+          if (wikiData.extract) {
+            aiContent.textContent = wikiData.extract;
+          } else {
+            aiBox.style.display = 'none';
+          }
+        } catch {
+          aiBox.style.display = 'none';
+        }
+      }
+    }
 
     function runNexusSearch() {
       const rawQuery = input.value.trim();
       if (!rawQuery) return;
 
-      const finalQuery = activeFilter ? `${rawQuery} ${activeFilter}` : rawQuery;
+      fetchAIOverview(rawQuery);
 
+      const finalQuery = activeFilter ? `${rawQuery} ${activeFilter}` : rawQuery;
       if (window.google && google.search && google.search.cse) {
         const element = google.search.cse.element.getElement('nexusSearch');
         if (element) {
@@ -313,7 +376,6 @@
       }
     }
 
-    // Category tabs re-run search immediately
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         tabs.forEach(t => t.classList.remove('active'));
@@ -325,7 +387,6 @@
       });
     });
 
-    // Clear button visibility
     input.addEventListener('input', () => {
       clearBtn.style.display = input.value.length > 0 ? 'block' : 'none';
     });
@@ -333,13 +394,24 @@
     clearBtn.addEventListener('click', () => {
       input.value = '';
       clearBtn.style.display = 'none';
+      aiBox.style.display = 'none';
       input.focus();
     });
 
-    // Form submit
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       runNexusSearch();
+    });
+
+    // Automatically trigger AI Overview if URL already contains a search query (#gsc.q=...)
+    window.addEventListener('load', () => {
+      const hashParams = new URLSearchParams(window.location.hash.replace('#', ''));
+      const initialQuery = hashParams.get('gsc.q');
+      if (initialQuery) {
+        input.value = initialQuery;
+        clearBtn.style.display = 'block';
+        fetchAIOverview(initialQuery);
+      }
     });
   </script>
 </body>
