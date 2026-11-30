@@ -200,11 +200,13 @@
       border: 1px solid #1e293b;
       border-radius: 12px;
       padding: 14px;
-      transition: border-color 0.2s ease;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .match-card:hover {
+    .match-card:hover, .match-card.selected {
       border-color: #4ade80;
+      background: #0d1424;
     }
 
     .match-title {
@@ -219,6 +221,88 @@
       font-size: 13px;
       color: #4ade80;
       font-weight: 500;
+    }
+
+    /* In-App Scorecard Drawer */
+    #scorecard-panel {
+      display: none;
+      margin-top: 16px;
+      background: #090d16;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 18px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .sc-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .sc-close {
+      background: #1e293b;
+      border: none;
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .sc-close:hover {
+      background: #334155;
+      color: #fff;
+    }
+
+    .sc-teams {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sc-team-box {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .sc-team-name {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .sc-team-runs {
+      font-size: 20px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .sc-details {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      background: #111827;
+      border-radius: 10px;
+      padding: 12px 14px;
+      white-space: pre-line;
     }
 
     /* Nexus AI Overview Card */
@@ -393,9 +477,19 @@
   <div id="sports-widget">
     <div class="sports-header">
       <span class="live-pill"><span class="live-dot"></span> NEXUS LIVE CRICKET</span>
-      <span style="font-size: 12px; color: #94a3b8;">Live Match Center</span>
+      <span style="font-size: 12px; color: #94a3b8;">Click any match for live scorecard</span>
     </div>
     <div id="match-list" class="match-list">Loading live cricket scores...</div>
+
+    <!-- In-App Scorecard Drawer -->
+    <div id="scorecard-panel">
+      <div class="sc-header">
+        <div id="sc-title" class="sc-title">Match Scorecard</div>
+        <button type="button" id="sc-close" class="sc-close">Close &times;</button>
+      </div>
+      <div id="sc-teams" class="sc-teams"></div>
+      <div id="sc-details" class="sc-details">Loading scorecard summary...</div>
+    </div>
   </div>
 
   <!-- Nexus AI Overview Section -->
@@ -421,17 +515,91 @@
     const aiContent = document.getElementById('ai-overview-content');
     const sportsWidget = document.getElementById('sports-widget');
     const matchList = document.getElementById('match-list');
+    const scorecardPanel = document.getElementById('scorecard-panel');
+    const scTitle = document.getElementById('sc-title');
+    const scTeams = document.getElementById('sc-teams');
+    const scDetails = document.getElementById('sc-details');
+    const scClose = document.getElementById('sc-close');
 
     let activeFilter = '';
+    let currentMatches = [];
+
+    scClose.addEventListener('click', () => {
+      scorecardPanel.style.display = 'none';
+      document.querySelectorAll('.match-card').forEach(c => c.classList.remove('selected'));
+    });
+
+    async function openScorecard(index) {
+      const match = currentMatches[index];
+      if (!match) return;
+
+      document.querySelectorAll('.match-card').forEach((c, idx) => {
+        c.classList.toggle('selected', idx === index);
+      });
+
+      scorecardPanel.style.display = 'block';
+      scTitle.textContent = match.title;
+
+      // Split "Team A 307/5 v Team B 115/1" into two team cards
+      const parts = match.title.split(/\s+v\s+|\s+vs\s+/i);
+      if (parts.length === 2) {
+        const parseTeam = (str) => {
+          const scoreMatch = str.match(/(\d+\/\d+.*|\d+\s*&\s*\d+\/\d+.*)/);
+          if (scoreMatch) {
+            return {
+              name: str.replace(scoreMatch[0], '').trim(),
+              score: scoreMatch[0].trim()
+            };
+          }
+          return { name: str.trim(), score: 'Yet to bat / Scheduled' };
+        };
+        const t1 = parseTeam(parts[0]);
+        const t2 = parseTeam(parts[1]);
+
+        scTeams.innerHTML = `
+          <div class="sc-team-box">
+            <div class="sc-team-name">${t1.name}</div>
+            <div class="sc-team-runs">${t1.score}</div>
+          </div>
+          <div class="sc-team-box">
+            <div class="sc-team-name">${t2.name}</div>
+            <div class="sc-team-runs">${t2.score}</div>
+          </div>
+        `;
+      } else {
+        scTeams.innerHTML = '';
+      }
+
+      scDetails.textContent = 'Fetching live scorecard breakdown...';
+
+      // Also update web results below specifically for this match's scorecard
+      if (window.google && google.search && google.search.cse) {
+        const element = google.search.cse.element.getElement('nexusSearch');
+        if (element) {
+          element.execute(`${match.title} full scorecard`);
+        }
+      }
+
+      try {
+        const prompt = `Give a clean, structured cricket scorecard summary (innings totals, current match situation, key batters/bowlers if available, no intro fluff) for this match: "${match.title}". Additional context: "${match.description || ''}"`;
+        const res = await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`);
+        const text = await res.text();
+        scDetails.textContent = text.trim();
+      } catch {
+        scDetails.textContent = match.description || 'Live match in progress. Check detailed ball-by-ball links below.';
+      }
+    }
 
     async function checkCricketWidget(query) {
-      const isCricket = /cricket|score|ipl|t20|odi|test match|ind vs|aus vs|eng vs|nz vs/i.test(query);
+      const isCricket = /cricket|score|ipl|t20|odi|test match|ind vs|aus vs|eng vs|nz vs|scorecard/i.test(query);
       if (!isCricket) {
         sportsWidget.style.display = 'none';
+        scorecardPanel.style.display = 'none';
         return;
       }
 
       sportsWidget.style.display = 'block';
+      scorecardPanel.style.display = 'none';
       matchList.innerHTML = '<div style="color:#94a3b8;font-size:13px;">Fetching live match scores...</div>';
 
       try {
@@ -440,29 +608,26 @@
         const data = await res.json();
 
         if (data.status === 'ok' && data.items && data.items.length > 0) {
-          matchList.innerHTML = data.items.slice(0, 6).map(item => `
-            <a href="${item.link}" target="_blank" style="text-decoration:none;">
-              <div class="match-card">
-                <div class="match-title">${item.title}</div>
-                <div class="match-score">LIVE &bull; Open full scorecard &rarr;</div>
-              </div>
-            </a>
+          currentMatches = data.items.slice(0, 6);
+          matchList.innerHTML = currentMatches.map((item, idx) => `
+            <div class="match-card" onclick="openScorecard(${idx})">
+              <div class="match-title">${item.title}</div>
+              <div class="match-score">LIVE &bull; View scorecard in Nexus &rarr;</div>
+            </div>
           `).join('');
           return;
         }
       } catch (e) {}
 
-      // Fallback: extract live match headlines directly from the rendered CSE results
       setTimeout(() => {
         const resultLinks = Array.from(document.querySelectorAll('#results-container a.gs-title')).slice(0, 4);
         if (resultLinks.length > 0) {
-          matchList.innerHTML = resultLinks.map(a => `
-            <a href="${a.href}" target="_blank" style="text-decoration:none;">
-              <div class="match-card">
-                <div class="match-title">${a.textContent.trim()}</div>
-                <div class="match-score">LIVE &bull; View match coverage &rarr;</div>
-              </div>
-            </a>
+          currentMatches = resultLinks.map(a => ({ title: a.textContent.trim(), link: a.href, description: '' }));
+          matchList.innerHTML = currentMatches.map((item, idx) => `
+            <div class="match-card" onclick="openScorecard(${idx})">
+              <div class="match-title">${item.title}</div>
+              <div class="match-score">LIVE &bull; View scorecard in Nexus &rarr;</div>
+            </div>
           `).join('');
         } else {
           matchList.innerHTML = '<div style="color:#94a3b8;font-size:13px;">See live match links below.</div>';
@@ -531,6 +696,7 @@
       clearBtn.style.display = 'none';
       aiBox.style.display = 'none';
       sportsWidget.style.display = 'none';
+      scorecardPanel.style.display = 'none';
       input.focus();
     });
 
